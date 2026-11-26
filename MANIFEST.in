@@ -1,0 +1,7 @@
+include LICENSE README.md CITATION.cff NOTICES.md second-pass-manifest.csv
+recursive-include src/benchtruthai/datasets *.jsonl *.json
+recursive-include tests *.py
+recursive-include examples *
+recursive-include hf *
+recursive-include integrations *
+recursive-include licenses *

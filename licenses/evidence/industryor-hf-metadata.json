@@ -1,0 +1,29 @@
+{
+  "dataset": "CardinalOperations/IndustryOR",
+  "sha (revision)": "b00811923f167cdf4ae1677c33cd61d4eea78f48",
+  "cardData": {
+    "license": "cc-by-nc-4.0",
+    "language": [
+      "en"
+    ],
+    "pretty_name": "IndustryOR",
+    "size_categories": [
+      "n<1K"
+    ],
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "test",
+            "path": "IndustryOR.json"
+          }
+        ]
+      }
+    ]
+  },
+  "license_tags": [
+    "license:cc-by-nc-4.0"
+  ],
+  "source_api": "https://huggingface.co/api/datasets/CardinalOperations/IndustryOR/revision/b00811923f167cdf4ae1677c33cd61d4eea78f48"
+}

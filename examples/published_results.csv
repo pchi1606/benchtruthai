@@ -1,0 +1,5 @@
+method,benchmark,published_accuracy,source
+Autoformulator,NL4Opt,92.6,"Autoformulator (as tabulated in Rangaraju 2026, Table 3)"
+ORLM-Llama3-8B,NL4Opt,85.7,"ORLM (Huang et al., Operations Research 73(6), 2025; as tabulated in Rangaraju 2026, Table 3)"
+Chain-of-Experts,NL4Opt,64.2,"Chain-of-Experts (Xiao et al., ICLR 2024; as tabulated in Rangaraju 2026, Table 3)"
+GPT-4-turbo,MAMO-Easy,88.19,"MAMO (Huang et al., arXiv:2405.13144; as tabulated in Rangaraju 2026, Table 3)"
