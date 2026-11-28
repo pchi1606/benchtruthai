@@ -1,4 +1,4 @@
-include LICENSE README.md CITATION.cff NOTICES.md second-pass-manifest.csv
+include LICENSE README.md CHANGELOG.md CITATION.cff NOTICES.md second-pass-manifest.csv
 recursive-include src/benchtruthai/datasets *.jsonl *.json
 recursive-include tests *.py
 recursive-include examples *

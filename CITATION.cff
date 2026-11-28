@@ -6,7 +6,7 @@ authors:
   - family-names: Rangaraju
     given-names: Prabhu
     orcid: "https://orcid.org/0009-0009-1861-1401"
-version: 0.1.0
+version: 0.1.1
 # License: the code is MIT; the dataset is composite (MIT / CC-BY-SA-4.0 / CC-BY-NC-4.0 per source). See NOTICES.md.
 repository-code: "https://github.com/pchi1606/benchmark-ground-truth-audit"
 keywords:

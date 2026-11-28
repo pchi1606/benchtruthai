@@ -44,9 +44,9 @@ def cmd_info(_args) -> int:
     rates = error_rates()
     print(f"benchtruthai {__version__}: cleaned release v{DATASET_VERSION} (109 instances)")
     print("Source audit: Rangaraju (2026), 127 instances audited across NL4Opt,")
-    print("MAMO, IndustryOR, ComplexOR; 44 of 127 shipped answers materially")
-    print("wrong (34.6%, on the paper's v1.0.0 basis; 43 of 127 on the corrected")
-    print("v1.0.1 basis). This package ships the 109-instance main-audit release")
+    print("MAMO, IndustryOR, ComplexOR; 43 of 127 shipped answers materially")
+    print("wrong (33.9%, on the paper's v1.0.0 basis; 42 of 127, 33.1%, on the")
+    print("corrected basis). This package ships the 109-instance main-audit release")
     print("(ComplexOR extension instances are not redistributed).")
     print()
     for key in ("nl4opt", "mamo", "mamo-easy", "mamo-complex", "industryor", "all"):

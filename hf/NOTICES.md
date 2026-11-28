@@ -1,10 +1,11 @@
 # NOTICES: license and rights mapping per source for the benchtruthai bundle
 
-Bundle: `benchtruthai` package 0.1.0 / dataset cleaned release v1.0.1.
+Bundle: `benchtruthai` package 0.1.1 / dataset cleaned release v1.0.2.
+**Dataset errata (v1.0.2):** Dataset v1.0.2 differs from v1.0.1 in one record. The v1.0.1 record for industryor-30 called the shipped answer materially wrong; an independent reaudit on 2026-11-27 found that verdict to be the audit's own error, and the v1.0.2 record carries the clean verdict with the correction stated in its root cause note. The only other difference is the embedded `version` field, which reads 1.0.2 in every v1.0.2 record. No other verdict, label, optimum field, or commitment changed.
 **Dataset errata (v1.0.1):** Dataset v1.0.1 differs from v1.0.0 in five test split records' root cause notes, which in v1.0.0 stated the recomputed value the release withholds; v1.0.1 states the verdict and root cause without the value. The only other difference is the embedded `version` field, which reads 1.0.1 in every v1.0.1 record (1.0.0 in v1.0.0). No verdict, label, optimum field, or commitment changed.
 This file is the bundle's license and rights mapping per source. **Verified
 distribution coverage** (checked against the built artifacts on
-2026-11-24): this mapping and the license evidence set travel with every
+2026-11-27): this mapping and the license evidence set travel with every
 distribution form, the repository (this file at the root;
 `licenses/evidence/`); the source distribution (this file at the root and
 as `hf/NOTICES.md`; the evidence set at `licenses/evidence/` and at

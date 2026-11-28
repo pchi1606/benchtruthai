@@ -22,7 +22,7 @@ from .data import Record, load_records, DATASET_VERSION
 from .scoring import matches, score_predictions, ScoreReport
 from .bands import wilson_interval, sensitivity_band, error_rates
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "Record",

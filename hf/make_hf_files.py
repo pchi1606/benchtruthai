@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Generate the Hugging Face mirror files from the bundled release.
 
-Reads src/benchtruthai/datasets/cleaned_release_v1.0.1.jsonl (dataset
-v1.0.1, sha256
-0f145f7e485f711cc8588b2feceda90dab6ea3b2b6a26675be44fd561ca6280b;
-derived from the public reproduction package's v1.0.0 release, sha256
-8aba71595a59d415445e3cc054a23e1e0aaeff43caeb894a0fd720415c56763d, with
-five test split root cause notes rewritten to withhold the recomputed
-values they stated and the embedded `version` field set to 1.0.1 on
-all 109 records, no verdict, label, optimum field, or commitment
+Reads src/benchtruthai/datasets/cleaned_release_v1.0.2.jsonl (dataset
+v1.0.2, sha256
+67e50306ba607f5bdf18b1c2124fc1f5781c697d07a4abaabb0cbac8427b9795;
+derived from dataset v1.0.1, sha256
+0f145f7e485f711cc8588b2feceda90dab6ea3b2b6a26675be44fd561ca6280b, with
+one verdict corrected (industryor-30, called materially wrong in
+v1.0.1, is clean in v1.0.2 on the evidence of the independent reaudit
+of 2026-11-27) and the embedded `version` field set to 1.0.2 on all
+109 records, no other verdict, label, optimum field, or commitment
 changed) and writes normalized JSONL splits into hf/data/: dev.jsonl
 (77), test.jsonl (32), all.jsonl (109). Normalization renames uid -> id
 (the stable per item ID) and adds the derived `slice` field
@@ -18,7 +19,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "benchtruthai" / "datasets" / "cleaned_release_v1.0.1.jsonl"
+SRC = ROOT / "src" / "benchtruthai" / "datasets" / "cleaned_release_v1.0.2.jsonl"
 OUT = ROOT / "hf" / "data"
 
 FIELDS = [

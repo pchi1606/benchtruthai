@@ -1,4 +1,4 @@
-"""Dataset access for the bundled cleaned release (v1.0.1).
+"""Dataset access for the bundled cleaned release (v1.0.2).
 
 The v1.0.0 release file was copied verbatim from the public reproduction
 package (github.com/pchi1606/benchmark-ground-truth-audit), sha256
@@ -11,6 +11,18 @@ which reads 1.0.1 in every v1.0.1 record (1.0.0 in v1.0.0). No verdict,
 label, optimum field, or commitment changed. The bundled v1.0.1 file's
 sha256 is
 0f145f7e485f711cc8588b2feceda90dab6ea3b2b6a26675be44fd561ca6280b.
+Dataset v1.0.2 differs from v1.0.1 in one record. The v1.0.1 record for
+industryor-30 called the shipped answer materially wrong on an audited
+optimum of 3.24359; that value reads the problem table's nutrient
+contents as per 100 g, a basis the text nowhere states. An independent
+reaudit on 2026-11-27, fresh encodings from the problem texts solved
+with HiGHS, found the shipped value optimal under every reading the
+text supports, so the v1.0.2 record carries the clean verdict, the
+shipped value as its audited optimum, and the correction in its root
+cause note. The embedded ``version`` field reads 1.0.2 in every v1.0.2
+record. No other verdict, label, optimum field, or commitment changed.
+The bundled v1.0.2 file's sha256 is
+67e50306ba607f5bdf18b1c2124fc1f5781c697d07a4abaabb0cbac8427b9795.
 
 Each record carries a stable ID for each instance (`uid`, e.g.
 ``nl4opt-prob_26``), the problem text, the benchmark's shipped optimum,
@@ -26,8 +38,8 @@ import json
 from dataclasses import dataclass
 from importlib import resources
 
-DATASET_VERSION = "1.0.1"
-_RELEASE_FILE = "cleaned_release_v1.0.1.jsonl"
+DATASET_VERSION = "1.0.2"
+_RELEASE_FILE = "cleaned_release_v1.0.2.jsonl"
 
 
 @dataclass(frozen=True)
@@ -72,7 +84,7 @@ class Record:
         Required keys are read directly; optional audit fields default
         to None or "" when absent, so partial rows stay loadable. One
         exception: `version` defaults to the dataset version
-        (DATASET_VERSION, "1.0.1") when absent.
+        (DATASET_VERSION, "1.0.2") when absent.
         """
         return cls(
             uid=d["uid"],

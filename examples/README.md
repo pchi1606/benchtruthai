@@ -1,12 +1,16 @@
 # Worked example: what the corrections do to published scores
 
-Two demonstrations, both run against the bundled release (v1.0.1).
-Dataset v1.0.1 differs from v1.0.0 in five test split records'
-root cause notes, which in v1.0.0 stated the recomputed value the
-release withholds; v1.0.1 states the verdict and root cause without
-the value. The only other difference is the embedded version field,
-which reads 1.0.1 in every v1.0.1 record (1.0.0 in v1.0.0). No
-verdict, label, optimum field, or commitment changed. No
+Two demonstrations, both run against the bundled release (v1.0.2).
+Dataset v1.0.2 differs from v1.0.1 in one record: the verdict on
+industryor-30, which v1.0.1 called materially wrong and v1.0.2
+carries as clean, on the evidence of the independent reaudit of
+2026-11-27 stated in the changelog. The only other difference is
+the embedded version field, which reads 1.0.2 in every v1.0.2
+record (1.0.1 in v1.0.1). Dataset v1.0.1 differed from v1.0.0 in
+five test split records' root cause notes, which in v1.0.0 stated
+the recomputed value the release withholds; v1.0.1 states the
+verdict and root cause without the value. No other verdict,
+label, optimum field, or commitment changed in either step. No
 published method's answers were measured: for the published results
 analyzed here, we did not locate public per instance predictions in
 the reviewed artifacts, so no exact rescore of a named method has been
@@ -84,7 +88,7 @@ numbers) and `benchtruthai verify`, a reproduction check, not the
 validation itself, behavioral reproduction of the audit's scoring is
 claimed on the named fixtures only (match rule; persona fixture; CLI
 score roundtrip; verify fixture headline recomputation; error rate /
-Table 3 band recomputation; info counts 11/40, 16/35, 8/34, 35/109;
+Table 3 band recomputation; info counts 11/40, 16/35, 7/34, 34/109;
 CLI smoke); that is not a comprehensive equivalence proof,
 and recomputation does not itself prove the corrected labels right. An independent interrater study is preregistered
 in the same package but has not been run, and no independent rater

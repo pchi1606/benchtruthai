@@ -16,16 +16,16 @@ from .data import load_records
 
 EXPECTED = {
     "total": 109,
-    "material_errors": 35,
+    "material_errors": 34,
     "families": {  # family: (errors, n, rate, wilson_lo, wilson_hi)
         "nl4opt": (11, 40, 0.275, 0.161, 0.428),
         "mamo": (16, 35, 0.457, 0.305, 0.618),
-        "industryor": (8, 34, 0.235, 0.124, 0.400),
+        "industryor": (7, 34, 0.206, 0.104, 0.368),
     },
-    "error_classes": {"WRONG_GT": 34, "INPUT_TEXT_CONTRADICTION": 1},
+    "error_classes": {"WRONG_GT": 33, "INPUT_TEXT_CONTRADICTION": 1},
     "root_causes": {
         "undocumented_integrality": 25,
-        "unclassified_wrong_gt": 9,
+        "unclassified_wrong_gt": 8,
         "float_truncation": 1,
     },
     "dev": 77,
@@ -58,10 +58,10 @@ def run_checks() -> tuple[list[str], list[str]]:
     check("total records", len(recs), EXPECTED["total"])
     mat = [r for r in recs if r.verdict == "material_error"]
     check("material errors", len(mat), EXPECTED["material_errors"])
-    check_close("overall error rate", len(mat) / len(recs), 35 / 109)
-    lo, hi = wilson_interval(35, 109)
-    check_close("overall Wilson CI lower", lo, 0.241)
-    check_close("overall Wilson CI upper", hi, 0.414)
+    check_close("overall error rate", len(mat) / len(recs), 34 / 109)
+    lo, hi = wilson_interval(34, 109)
+    check_close("overall Wilson CI lower", lo, 0.233)
+    check_close("overall Wilson CI upper", hi, 0.404)
 
     fam_tot = Counter(r.family for r in recs)
     fam_err = Counter(r.family for r in mat)

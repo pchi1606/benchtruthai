@@ -67,8 +67,8 @@ def test_error_rates_match_the_paper():
     assert rates["nl4opt"]["errors"] == 11 and rates["nl4opt"]["n"] == 40
     assert rates["mamo"]["errors"] == 16 and rates["mamo"]["n"] == 35
     assert rates["mamo-easy"]["errors"] == 1 and rates["mamo-easy"]["n"] == 20
-    assert rates["industryor"]["errors"] == 8 and rates["industryor"]["n"] == 34
-    assert rates["all"]["errors"] == 35 and rates["all"]["n"] == 109
+    assert rates["industryor"]["errors"] == 7 and rates["industryor"]["n"] == 34
+    assert rates["all"]["errors"] == 34 and rates["all"]["n"] == 109
 
 
 def test_bands_reproduce_paper_table3():
@@ -108,8 +108,8 @@ def test_cli_info_reports_release_counts(capsys):
     out = capsys.readouterr().out
     assert "11/ 40 material errors" in out  # nl4opt
     assert "16/ 35 material errors" in out  # mamo
-    assert "8/ 34 material errors" in out  # industryor
-    assert "35/109 material errors" in out  # all
+    assert "7/ 34 material errors" in out  # industryor
+    assert "34/109 material errors" in out  # all
 
 
 def test_cli_score_roundtrip(tmp_path, capsys):
