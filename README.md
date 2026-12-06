@@ -6,7 +6,7 @@
 
 Score optimization modeling predictions against **solver audited ground truth**, and measure how much the answer changes when the ground truth is corrected.
 
-`benchtruthai` packages the cleaned release of the benchmark ground truth audit in Rangaraju (2026), *"A Third of the Ground Truth Is Wrong: A 127-Instance Audit of Optimization-Modeling Benchmarks"* ([paper + reproduction package](https://github.com/pchi1606/benchmark-ground-truth-audit)). Manuscript status: the audit is publicly posted as a preprint on GitHub (preprint and reproduction package, 2026); an earlier Zenodo deposit was removed by the repository in November 2026. A journal manuscript has been retargeted to JAIR; it has not been published in a journal. Release status of this bundle's own artifacts: `benchtruthai` v0.1.1 is a prepared release candidate, the package has not been published to PyPI, and the Hugging Face mirror in `hf/` has not been uploaded to Hugging Face. (The audit's own preprint and reproduction package, at the link above, are separate artifacts and are already public.)
+`benchtruthai` packages the cleaned release of the benchmark ground truth audit in Rangaraju (2026), *"A Third of the Ground Truth Is Wrong: A 127-Instance Audit of Optimization-Modeling Benchmarks"* ([paper + reproduction package](https://github.com/pchi1606/benchmark-ground-truth-audit)). Manuscript status: the audit is publicly posted as a preprint on GitHub (preprint and reproduction package, 2026). A journal manuscript has been retargeted to JAIR; it has not been published in a journal. Release status of this bundle's own artifacts: `benchtruthai` v0.1.1 was published on 2026-11-27 on PyPI, as a GitHub release, and as a Hugging Face dataset: [PyPI](https://pypi.org/project/benchtruthai/0.1.1/), [GitHub](https://github.com/pchi1606/benchtruthai), and [Hugging Face](https://huggingface.co/datasets/prabhuranga/benchtruthai). (The audit's own preprint and reproduction package, at the link above, are separate artifacts and are already public.)
 
 ## What the audit found
 
@@ -46,7 +46,7 @@ Group (B) is a reproduction check. It shows the packaging implements the audit's
 
 ## Install
 
-At release (the package is not on PyPI yet, see the release status above):
+From PyPI:
 
 ```bash
 pip install benchtruthai        # zero dependencies; bundles the dataset as corrected by the audit (dataset release v1.0.2; this package is v0.1.1)
