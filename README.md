@@ -6,6 +6,8 @@
 
 Score optimization modeling predictions against **solver audited ground truth**, and measure how much the answer changes when the ground truth is corrected.
 
+Try it in the browser first: a live demo is at https://huggingface.co/spaces/prabhuranga/benchtruthai. Browse the audited items, filter by benchmark and by verdict, and open any item to see its published key and the audit's correction.
+
 `benchtruthai` packages the cleaned release of the benchmark ground truth audit in Rangaraju (2026), *"A Third of the Ground Truth Is Wrong: A 127-Instance Audit of Optimization-Modeling Benchmarks"* ([paper + reproduction package](https://github.com/pchi1606/benchmark-ground-truth-audit)). Manuscript status: the audit is publicly posted as a preprint on GitHub (preprint and reproduction package, 2026). A journal manuscript has been retargeted to JAIR; it has not been published in a journal. Release status of this bundle's own artifacts: `benchtruthai` v0.1.1 was published on 2026-11-27 on PyPI, as a GitHub release, and as a Hugging Face dataset: [PyPI](https://pypi.org/project/benchtruthai/0.1.1/), [GitHub](https://github.com/pchi1606/benchtruthai), and [Hugging Face](https://huggingface.co/datasets/prabhuranga/benchtruthai). (The audit's own preprint and reproduction package, at the link above, are separate artifacts and are already public.)
 
 ## What the audit found
