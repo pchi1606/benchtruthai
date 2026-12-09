@@ -3,8 +3,7 @@
 Wraps the cleaned release of the benchmark ground-truth audit by
 Rangaraju (2026), "A Third of the Ground Truth Is Wrong: A 127-Instance
 Audit of Optimization-Modeling Benchmarks", published as a public record
-(preprint and reproduction package) on GitHub (2026); an earlier Zenodo
-deposit was removed by the repository in November 2026. A journal
+(preprint and reproduction package) on GitHub (2026). A journal
 manuscript has been retargeted to JAIR and has not been published in a
 journal: 109 released instances from NL4Opt, MAMO, and IndustryOR with
 shipped optima, optima audited with a solver (dev split), verdicts, and
@@ -21,7 +20,7 @@ from .data import Record, load_records, DATASET_VERSION
 from .scoring import matches, score_predictions, ScoreReport
 from .bands import wilson_interval, sensitivity_band, error_rates
 
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 __all__ = [
     "Record",
