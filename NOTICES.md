@@ -262,7 +262,7 @@ preserved evidence without leaving the bundle.
 ## 4. This bundle's own material
 
 - Code, release tooling, and audit annotations (other than the MAMO
-  slice, §2): **MIT License**, © 2026 Prabhu Rangaraju, see `LICENSE`.
+  slice, §2): **MIT License**, © 2026 pchi1606, see `LICENSE`.
 - The audit's verdicts are one auditor's solver verified readings. No
   upstream licensor or benchmark owner endorses the corrections;
   attribution above is a license/citation matter, not an endorsement.

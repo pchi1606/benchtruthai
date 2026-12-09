@@ -43,7 +43,7 @@ configs:
 
 # benchtruthai: audit corrected ground truth for optimization modeling benchmarks
 
-**Author:** Prabhu Rangaraju · **Dataset version:** cleaned release v1.0.2 · **Paper:** Rangaraju (2026), *"A Third of the Ground Truth Is Wrong: A 127-Instance Audit of Optimization-Modeling Benchmarks"* ([reproduction package](https://github.com/pchi1606/benchmark-ground-truth-audit)) · **Companion package:** `benchtruthai` (scorer + CLI; to be published to PyPI at release; not yet published, see the release status below)
+**Author:** pchi1606 · **Dataset version:** cleaned release v1.0.2 · **Paper:** Rangaraju (2026), *"A Third of the Ground Truth Is Wrong: A 127-Instance Audit of Optimization-Modeling Benchmarks"* ([reproduction package](https://github.com/pchi1606/benchmark-ground-truth-audit)) · **Companion package:** `benchtruthai` (scorer + CLI; to be published to PyPI at release; not yet published, see the release status below)
 
 **Dataset errata (v1.0.2):** Dataset v1.0.2 differs from v1.0.1 in one record and in the embedded `version` field, which reads 1.0.2 in every v1.0.2 record. The changed record is industryor-30: an independent reaudit on 2026-11-27 found the audit's materially wrong verdict on that instance to be the audit's own error (the audited value read the problem table's nutrient contents as per 100 g, a basis the text nowhere states), so the record now carries the clean verdict and the shipped value as its audited optimum, with the correction stated in its root cause note. No other verdict, label, optimum field, or commitment changed.
 
@@ -55,7 +55,7 @@ Manuscript status: the audit is publicly posted as a preprint on GitHub (preprin
 
 ## About the author
 
-Prabhu Rangaraju is a data scientist (since 2014) and an independent researcher in AI evaluation. This dataset is the prepared dataset release of his ground truth audit of optimization modeling benchmarks (GitHub link above).
+This dataset is the prepared dataset release of the ground truth audit of optimization modeling benchmarks (GitHub link above).
 
 ## Summary
 
@@ -115,7 +115,7 @@ Match rule used by the audit and the companion scorer: a value matches an optimu
 
 **Distribution level license for this dataset, stated as the composite it is:** MIT (the NL4Opt records, and the audit annotations except on MAMO records) + CC-BY-SA-4.0 (the MAMO records, annotations included) + CC-BY-NC-4.0 (the IndustryOR records, NonCommercial). The dataset as a whole is not under a single license; the front matter `license` list above carries the same three components, and the per source detail is in `NOTICES.md`.
 
-The audit annotations, verdicts, and release tooling are MIT licensed (© 2026 Prabhu Rangaraju), except the MAMO slice records, which are derivatives of CC-BY-SA-4.0 material and are shared under CC-BY-SA-4.0, annotations included. Problem texts and shipped optima are derived from the upstream benchmarks and remain under their original terms; cite the original works when using these records.
+The audit annotations, verdicts, and release tooling are MIT licensed (© 2026 pchi1606), except the MAMO slice records, which are derivatives of CC-BY-SA-4.0 material and are shared under CC-BY-SA-4.0, annotations included. Problem texts and shipped optima are derived from the upstream benchmarks and remain under their original terms; cite the original works when using these records.
 
 **Full per source license/rights mapping: `NOTICES.md`** (included in this dataset repository), upstream terms, the redistribution basis relied on for each source, required attribution, and the actual notice texts. Summary:
 

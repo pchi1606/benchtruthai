@@ -3,9 +3,7 @@ title: benchtruthai
 message: "If you use this software or the dataset as corrected by the audit, please cite the audit paper below."
 type: software
 authors:
-  - family-names: Rangaraju
-    given-names: Prabhu
-    orcid: "https://orcid.org/0009-0009-1861-1401"
+  - family-names: pchi1606
 version: 0.1.1
 # License: the code is MIT; the dataset is composite (MIT / CC-BY-SA-4.0 / CC-BY-NC-4.0 per source). See NOTICES.md.
 repository-code: "https://github.com/pchi1606/benchmark-ground-truth-audit"
@@ -18,7 +16,6 @@ references:
   - type: article
     title: "A Third of the Ground Truth Is Wrong: A 127-Instance Audit of Optimization-Modeling Benchmarks"
     authors:
-      - family-names: Rangaraju
-        given-names: Prabhu
+      - family-names: pchi1606
     year: 2026
     notes: "Paper and reproduction package (GitHub). Status: publicly posted as a preprint on GitHub; an earlier Zenodo deposit was removed by the repository in November 2026. Journal manuscript retargeted to JAIR, not yet published in a journal. The 18 ComplexOR extension instances audited in the paper are not part of the released dataset. Dataset records are under mixed upstream terms, see NOTICES.md."

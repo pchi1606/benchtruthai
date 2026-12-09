@@ -10,7 +10,6 @@ journal: 109 released instances from NL4Opt, MAMO, and IndustryOR with
 shipped optima, optima audited with a solver (dev split), verdicts, and
 a full audit trail for each instance.
 
-Author: Prabhu Rangaraju
 License: MIT (code and release tooling; audit annotations MIT except
 the MAMO slice, CC-BY-SA-4.0; IndustryOR records under CC-BY-NC-4.0;
 upstream problem texts and shipped optima remain under their original
