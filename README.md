@@ -5,7 +5,7 @@ Score optimization modeling predictions against solver audited ground truth. The
 ![benchtruthai demo](https://raw.githubusercontent.com/pchi1606/benchtruthai/master/docs/images/benchtruthai-demo.png)
 
 - GitHub: https://github.com/pchi1606/benchtruthai
-- Demo: https://huggingface.co/spaces/prabhuranga/benchtruthai
+- Demo: https://benchtruthai-demo.streamlit.app/
 - PyPI: https://pypi.org/project/benchtruthai/
 
 ## What it does
@@ -77,7 +77,7 @@ print(report.summary())
 ## Links
 
 - GitHub: https://github.com/pchi1606/benchtruthai
-- Demo: https://huggingface.co/spaces/prabhuranga/benchtruthai
+- Demo: https://benchtruthai-demo.streamlit.app/
 - Audit paper and reproduction package: https://github.com/pchi1606/benchmark-ground-truth-audit
 - PyPI: https://pypi.org/project/benchtruthai/
 
