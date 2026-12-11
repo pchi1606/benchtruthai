@@ -46,6 +46,7 @@ EXPECTED = {
 
 
 def main() -> int:
+    """Run the fixture check and return 0 only when aggregates match."""
     records = load_records(family="nl4opt", split="dev")
     by_uid = {r.uid: r for r in records}
 

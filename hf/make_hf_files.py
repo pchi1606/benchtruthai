@@ -1,17 +1,15 @@
 #!/usr/bin/env python3
 """Generate the Hugging Face mirror files from the bundled release.
 
-Reads src/benchtruthai/datasets/cleaned_release_v1.0.2.jsonl (dataset
-v1.0.2, sha256
-67e50306ba607f5bdf18b1c2124fc1f5781c697d07a4abaabb0cbac8427b9795;
-derived from dataset v1.0.1, sha256
-0f145f7e485f711cc8588b2feceda90dab6ea3b2b6a26675be44fd561ca6280b, with
-one verdict corrected (industryor-30, called materially wrong in
-v1.0.1, is clean in v1.0.2 on the evidence of the independent reaudit
-of 2026-11-27) and the embedded `version` field set to 1.0.2 on all
-109 records, no other verdict, label, optimum field, or commitment
-changed) and writes normalized JSONL splits into hf/data/: dev.jsonl
-(77), test.jsonl (32), all.jsonl (109). Normalization renames uid -> id
+Reads src/benchtruthai/datasets/cleaned_release_v1.0.3.jsonl (dataset
+v1.0.3, sha256
+b3a8fbc9ffe6eebc4ec43abfea183d9b681c0d0dbd0fb45031131a94322c2ff5;
+derived from dataset v1.0.2 by recording the Dec 2026 team replies:
+the 15 MAMO Diet records and industryor-15 move to clean with dated
+notes, four test split commitments were recomputed from the shipped
+optima, and the embedded `version` field reads 1.0.3 on all 109
+records) and writes normalized JSONL splits into hf/data/: dev.jsonl
+(77), test.jsonl (32), all.jsonl (109). Normalization renames uid to id
 (the stable per item ID) and adds the derived `slice` field
 (mamo-easy/mamo-complex); no values are altered.
 """
@@ -19,7 +17,7 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "benchtruthai" / "datasets" / "cleaned_release_v1.0.2.jsonl"
+SRC = ROOT / "src" / "benchtruthai" / "datasets" / "cleaned_release_v1.0.3.jsonl"
 OUT = ROOT / "hf" / "data"
 
 FIELDS = [

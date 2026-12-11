@@ -21,6 +21,12 @@ from .data import Record, load_records
 ABS_TOL = 1e-3
 REL_TOL = 1e-4
 
+# Records whose flips are never counted as model errors in tallies.
+# industryor-15 is scored against 168, with 134 also text consistent
+# under the IndustryOR team reading, so a flip there states the
+# scoring limitation and not a model error.
+EXCLUDED_FROM_MODEL_ERROR_TALLY = ("industryor-15",)
+
 
 def matches(predicted: float | None, optimum: float | None) -> bool:
     """Paper match rule. A missing prediction never matches a finite optimum."""
@@ -43,6 +49,7 @@ class ScoreReport:
     cleaned_scored: int  # records with a public audited optimum
     cleaned_correct: int
     flips: list[str] = field(default_factory=list)  # uids whose verdict changes
+    excluded_flips: list[str] = field(default_factory=list)  # flips kept out of tallies
 
     @property
     def shipped_accuracy(self) -> float | None:
@@ -77,6 +84,12 @@ class ScoreReport:
                 f"verdict flips between the two ground truths: {len(self.flips)} "
                 f"({', '.join(self.flips)})"
             )
+        if self.excluded_flips:
+            lines.append(
+                "excluded from the model error tally: "
+                f"{', '.join(self.excluded_flips)} (scored against 168, "
+                "with 134 also text consistent; not counted as a model error)"
+            )
         return "\n".join(lines)
 
 
@@ -99,6 +112,7 @@ def score_predictions(
     shipped_scored = shipped_correct = 0
     cleaned_scored = cleaned_correct = 0
     flips: list[str] = []
+    excluded_flips: list[str] = []
     for uid, pred in predictions.items():
         rec = by_uid[uid]
         # Every prediction is scored against the shipped optimum; the
@@ -112,7 +126,10 @@ def score_predictions(
             cleaned_correct += int(c_ok)
             if s_ok != c_ok:
                 # The two ground truths disagree on this verdict.
-                flips.append(uid)
+                if uid in EXCLUDED_FROM_MODEL_ERROR_TALLY:
+                    excluded_flips.append(uid)
+                else:
+                    flips.append(uid)
     return ScoreReport(
         n_predictions=len(predictions),
         shipped_scored=shipped_scored,
@@ -120,4 +137,5 @@ def score_predictions(
         cleaned_scored=cleaned_scored,
         cleaned_correct=cleaned_correct,
         flips=sorted(flips),
+        excluded_flips=sorted(excluded_flips),
     )

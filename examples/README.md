@@ -1,16 +1,11 @@
 # Worked example: what the corrections do to published scores
 
-Two demonstrations, both run against the bundled release (v1.0.2).
-Dataset v1.0.2 differs from v1.0.1 in one record: the verdict on
-industryor-30, which v1.0.1 called materially wrong and v1.0.2
-carries as clean, on the evidence of the independent reaudit of
-2026-11-27 stated in the changelog. The only other difference is
-the embedded version field, which reads 1.0.2 in every v1.0.2
-record (1.0.1 in v1.0.1). Dataset v1.0.1 differed from v1.0.0 in
-five test split records' root cause notes, which in v1.0.0 stated
-the recomputed value the release withholds; v1.0.1 states the
-verdict and root cause without the value. No other verdict,
-label, optimum field, or commitment changed in either step. No
+Two demonstrations, both run against the bundled release (v1.0.3).
+Dataset v1.0.3 records the Dec 2026 team replies: the 15 MAMO Diet
+records and industryor-15 move to clean with dated notes, and the
+shipped set count is 18 of 109 on the current record basis. The
+embedded version field reads 1.0.3 in every v1.0.3 record. Earlier
+steps are stated in the changelog. No
 published method's answers were measured: for the published results
 analyzed here, we did not locate public per instance predictions in
 the reviewed artifacts, so no exact rescore of a named method has been
@@ -54,7 +49,7 @@ effect of the label corrections on scores**, the same answers under
 two ground truths. It is not independent validation of the scorer.
 The supporting evidence comes in two separated groups (stated in full
 in the package README, "What this package is (and is not)"): **(A) the
-evidence behind the audit's verdicts**. The author's blind second pass
+evidence behind the audit's verdicts**. The blind second pass in the audit, stated on the earlier verdict set before the Dec 2026 record update,
 covered 91 of the 127 instances. Its selection was 34 of the 35 error
 verdicts of the main audit, reencoded; 38 matched clean verdicts,
 numerically first, matched by family, reencoded; and all 18 ComplexOR
@@ -67,7 +62,7 @@ ComplexOR instances make up the rest. "Blind" meant reencoded from
 the problem texts alone, without access to the first pass's models or
 optima. The verdicts were computed mechanically from the second
 pass's own optima. The blindness covered models and optima, not the
-selection, and it is the same author's own pass. Agreement was 92.3%,
+selection, and it is the same auditor own pass. Agreement was 92.3%,
 κ = 0.845, an intrarater test retest figure. The (A) evidence also
 includes the HiGHS against SCIP cross check of the audit's 44 original
 error cases. Of those, 43 had checkable encodings and all 43 agreed:
@@ -88,7 +83,7 @@ numbers) and `benchtruthai verify`, a reproduction check, not the
 validation itself, behavioral reproduction of the audit's scoring is
 claimed on the named fixtures only (match rule; persona fixture; CLI
 score roundtrip; verify fixture headline recomputation; error rate /
-Table 3 band recomputation; info counts 11/40, 16/35, 7/34, 34/109;
+Table 3 band recomputation; info counts 11/40, 1/35, 6/34, 18/109;
 CLI smoke); that is not a comprehensive equivalence proof,
 and recomputation does not itself prove the corrected labels right. An independent interrater study is preregistered
 in the same package but has not been run, and no independent rater
@@ -113,8 +108,10 @@ points of the published number (accuracies in percent; e the audited
 error rate of that benchmark slice, as a fraction).
 
 Band inputs, disclosed exactly: one published accuracy per CSV row,
-plus that slice's audited error rate `e` computed from the release's
-109 records (NL4Opt 11/40; MAMO-Easy 1/20), the point estimate for
+plus that slice's audited error rate `e` computed live from the
+release records on the current record basis (NL4Opt 11/40;
+MAMO-Easy 1/20; the full live inputs also give MAMO 1/35 and
+IndustryOR 6/34 for rows that name those slices), the point estimate for
 the central band, its Wilson 95% upper bound for the conservative
 band. No per instance predictions are inputs; none were located in
 the reviewed artifacts.

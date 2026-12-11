@@ -10,15 +10,17 @@ Score optimization modeling predictions against solver audited ground truth. The
 
 ## What it does
 
-benchtruthai ships the cleaned release of a 127 instance audit of optimization modeling benchmarks (NL4Opt, MAMO, IndustryOR, ComplexOR). The paper (v1.0.0) found 43 of 127 shipped answers wrong, or 33.9%. After corrections, the count is 42 of 127, or 33.1%.
+benchtruthai ships the cleaned release of a 127 instance audit of optimization modeling benchmarks (NL4Opt, MAMO, IndustryOR, ComplexOR). On the paper basis, the paper (v1.0.0) found 43 of 127 shipped answers wrong, or 33.9%. After corrections, the paper basis count is 42 of 127, or 33.1%.
 
-This release carries 109 instances (NL4Opt 40, MAMO 35, IndustryOR 34): 34 of the 109 shipped answers are wrong (31.2%, 95% Wilson confidence interval 23.3 to 40.4%). The 18 ComplexOR instances come from a separate extension audit and are not included here.
+On the current record basis, after the Dec 2026 team replies, this release carries 109 instances (NL4Opt 40, MAMO 35, IndustryOR 34) and 18 of the 109 shipped answers are wrong (16.5%, 95% Wilson confidence interval 10.7 to 24.6%). The split is NL4Opt 11 of 40, MAMO 1 of 35, and IndustryOR 6 of 34. The MAMO Diet records carry a specification gap: the whole unit restriction was left implicit in the text, and the shipped answers are the intended whole unit optima, so those records are not counted as wrong answers. The 18 ComplexOR instances come from a separate extension audit and are not included here.
 
-The release splits 77 dev and 32 test. Audited optima are public for the dev split. Test split optima are withheld under sha256 commitments, so test items can only be scored against the shipped answers. The dataset is cleaned release v1.0.2.
+Record update note, Dec 10, 2026. Letters sent on Dec 8, 2026 drew a MAMO team reply on Dec 8, 2026 and an IndustryOR team reply on Dec 9, 2026. The MAMO team confirms the Diet design stated above and confirms a genuine specification conflict on Easy_LP ID 3. The IndustryOR team sent a rebuild of the seven flagged instances. The flag on industryor-15 is withdrawn. The audit value of 141 holds only if every used tool must be repaired. The team reading gives 134 or 168. The shipped answer is 168. Scoring against 168 is a stated limitation, since 134 is also text consistent, and a flip on that record is never counted as a model error in scorer tallies. The dated maintainer response record ships inside the package and states what each team confirmed, in paraphrase. Bridge arithmetic, stated as a reconciliation and not as independent verification: 42 of 127 on the paper corrected basis, less 8 ComplexOR instances outside the shipped set (derived by subtraction), less 15 Diet records, less 1 instance 15 withdrawal, equals 18 of 109 on the current record basis.
 
-The package also ships the audit scorer, a command line tool, and a sensitivity band tool. The scorer applies the audit match rule: a prediction matches when its error is no larger than 0.001 or 0.0001 times the size of the optimum, whichever is bigger. The band tool shows how much a published accuracy might change if the audited error rate held for its evaluation set. These bands are scenarios, not corrected scores. The package does not rescore any published method.
+The release splits 77 dev and 32 test. Audited optima are public for the dev split. Test split optima are withheld under sha256 commitments, so test items can only be scored against the shipped answers. The dataset is cleaned release v1.0.3.
 
-The 38 tests check the headline numbers and reproduce Tables 2 and 3 of the paper from the bundled data. All pass on the installed package.
+The package also ships the audit scorer, a command line tool, and a sensitivity band tool. The scorer applies the audit match rule: a prediction matches when its error is no larger than 0.001 or 0.0001 times the size of the optimum, whichever is bigger. The band tool shows how much a published accuracy might change if the audited error rate held for its evaluation set. Band inputs are live from the shipped data on the current record basis. These bands are scenarios, not corrected scores. The package does not rescore any published method.
+
+The 47 tests check the headline numbers on the current record basis and reproduce the paper tables from frozen paper basis inputs where a test names that basis. All 47 pass on the installed package when the optional test dependencies are present.
 
 ## Main features
 
@@ -27,6 +29,7 @@ The 38 tests check the headline numbers and reproduce Tables 2 and 3 of the pape
 - A verify command that recomputes the release headline numbers from the shipped data
 - A personas command that shows the Table 2 swing on the public dev split
 - A bands command that turns a published accuracy into a sensitivity band from the audited error rate
+- A dated maintainer response record inside the package, stating what the MAMO team and the IndustryOR team confirmed in Dec 2026
 - Zero runtime dependencies; the dataset ships inside the package
 
 ## Installation

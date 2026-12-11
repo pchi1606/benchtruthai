@@ -1,6 +1,7 @@
 # NOTICES: license and rights mapping per source for the benchtruthai bundle
 
-Bundle: `benchtruthai` package 0.1.1 / dataset cleaned release v1.0.2.
+Bundle: `benchtruthai` package 0.1.4 / dataset cleaned release v1.0.3.
+**Dataset record update (v1.0.3):** Dataset v1.0.3 records the Dec 2026 team replies. The 15 MAMO Diet records and industryor-15 move from material_error to clean with dated notes, so the shipped set count moves from 34 of 109 to 18 of 109 on the current record basis. Four test split commitments were recomputed from the shipped optima and the other 28 are unchanged. The embedded `version` field reads 1.0.3 in every v1.0.3 record. The dated maintainer response record ships inside the package. License terms per source are unchanged.
 **Dataset errata (v1.0.2):** Dataset v1.0.2 differs from v1.0.1 in one record. The v1.0.1 record for industryor-30 called the shipped answer materially wrong; an independent reaudit on 2026-11-27 found that verdict to be the audit's own error, and the v1.0.2 record carries the clean verdict with the correction stated in its root cause note. The only other difference is the embedded `version` field, which reads 1.0.2 in every v1.0.2 record. No other verdict, label, optimum field, or commitment changed.
 **Dataset errata (v1.0.1):** Dataset v1.0.1 differs from v1.0.0 in five test split records' root cause notes, which in v1.0.0 stated the recomputed value the release withholds; v1.0.1 states the verdict and root cause without the value. The only other difference is the embedded `version` field, which reads 1.0.1 in every v1.0.1 record (1.0.0 in v1.0.0). No verdict, label, optimum field, or commitment changed.
 This file is the bundle's license and rights mapping per source. **Verified
@@ -262,7 +263,7 @@ preserved evidence without leaving the bundle.
 ## 4. This bundle's own material
 
 - Code, release tooling, and audit annotations (other than the MAMO
-  slice, §2): **MIT License**, © 2026 pchi1606, see `LICENSE`.
+  slice, §2): **MIT License**, © 2026 benchtruthai maintainers, see `LICENSE`.
 - The audit's verdicts are one auditor's solver verified readings. No
   upstream licensor or benchmark owner endorses the corrections;
   attribution above is a license/citation matter, not an endorsement.

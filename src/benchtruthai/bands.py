@@ -4,7 +4,7 @@ The bands computed here are a sensitivity (bounds) analysis, not
 corrected scores: they bound how far a published accuracy could move
 under an audited error rate; no method is scored again.
 
-From the audit paper (§5.3): each wrong ground truth can flip at most
+From the audit paper (Section 5.3): each wrong ground truth can flip at most
 one instance's verdict, so for any published accuracy A on a benchmark
 whose ground-truth error rate is e,
 

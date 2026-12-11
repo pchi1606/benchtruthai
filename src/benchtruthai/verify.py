@@ -1,10 +1,11 @@
 """Reverify the cleaned release's headline numbers from the shipped data.
 
-This is the reproduction package's verifier (verify.py in
-github.com/pchi1606/benchmark-ground-truth-audit), ported to run against
-the bundled release. It checks the numbers of the *released 109-instance
-dataset*, the subset from the main audit of the paper's 127-instance audit (the
-18 ComplexOR instances are only in the extension audit and are not released).
+This is the reproduction package verifier, ported to run against
+the bundled release. It checks the numbers of the released 109
+instance dataset on the current record basis, after the Dec 2026
+team replies. The paper basis counts are separate and are not
+checked here. The 18 ComplexOR instances are only in the extension
+audit and are not released.
 """
 
 from __future__ import annotations
@@ -16,16 +17,16 @@ from .data import load_records
 
 EXPECTED = {
     "total": 109,
-    "material_errors": 34,
+    "material_errors": 18,
     "families": {  # family: (errors, n, rate, wilson_lo, wilson_hi)
         "nl4opt": (11, 40, 0.275, 0.161, 0.428),
-        "mamo": (16, 35, 0.457, 0.305, 0.618),
-        "industryor": (7, 34, 0.206, 0.104, 0.368),
+        "mamo": (1, 35, 0.029, 0.005, 0.145),
+        "industryor": (6, 34, 0.176, 0.083, 0.335),
     },
-    "error_classes": {"WRONG_GT": 33, "INPUT_TEXT_CONTRADICTION": 1},
+    "error_classes": {"WRONG_GT": 17, "INPUT_TEXT_CONTRADICTION": 1},
     "root_causes": {
-        "undocumented_integrality": 25,
-        "unclassified_wrong_gt": 8,
+        "undocumented_integrality": 10,
+        "unclassified_wrong_gt": 7,
         "float_truncation": 1,
     },
     "dev": 77,
@@ -58,10 +59,10 @@ def run_checks() -> tuple[list[str], list[str]]:
     check("total records", len(recs), EXPECTED["total"])
     mat = [r for r in recs if r.verdict == "material_error"]
     check("material errors", len(mat), EXPECTED["material_errors"])
-    check_close("overall error rate", len(mat) / len(recs), 34 / 109)
-    lo, hi = wilson_interval(34, 109)
-    check_close("overall Wilson CI lower", lo, 0.233)
-    check_close("overall Wilson CI upper", hi, 0.404)
+    check_close("overall error rate", len(mat) / len(recs), 18 / 109)
+    lo, hi = wilson_interval(18, 109)
+    check_close("overall Wilson CI lower", lo, 0.107)
+    check_close("overall Wilson CI upper", hi, 0.246)
 
     fam_tot = Counter(r.family for r in recs)
     fam_err = Counter(r.family for r in mat)

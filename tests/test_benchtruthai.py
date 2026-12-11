@@ -62,25 +62,46 @@ def test_personas_on_public_dev_split():
     assert len(a.flips) == 8
 
 
-def test_error_rates_match_the_paper():
+def test_error_rates_current_record_basis():
+    # Live counts after the Dec 2026 team replies (dataset v1.0.3).
     rates = error_rates()
     assert rates["nl4opt"]["errors"] == 11 and rates["nl4opt"]["n"] == 40
-    assert rates["mamo"]["errors"] == 16 and rates["mamo"]["n"] == 35
+    assert rates["mamo"]["errors"] == 1 and rates["mamo"]["n"] == 35
     assert rates["mamo-easy"]["errors"] == 1 and rates["mamo-easy"]["n"] == 20
-    assert rates["industryor"]["errors"] == 7 and rates["industryor"]["n"] == 34
-    assert rates["all"]["errors"] == 34 and rates["all"]["n"] == 109
+    assert rates["mamo-complex"]["errors"] == 0 and rates["mamo-complex"]["n"] == 15
+    assert rates["industryor"]["errors"] == 6 and rates["industryor"]["n"] == 34
+    assert rates["all"]["errors"] == 18 and rates["all"]["n"] == 109
+    # Headline sums: family errors add to the shipped set count.
+    assert 11 + 1 + 6 == rates["all"]["errors"]
+
+
+# Frozen inputs on the paper Table 3 basis, kept apart from the live
+# current record basis inputs the bands command now uses.
+PAPER_TABLE3_INPUTS = {"nl4opt": (11, 40), "mamo-easy": (1, 20)}
+# Frozen counts on the 0.1.3 package basis, for basis separation only.
+PACKAGE_013_INPUTS = {"mamo": (16, 35), "industryor": (7, 34)}
 
 
 def test_bands_reproduce_paper_table3():
-    rates = error_rates()
-    nl = rates["nl4opt"]
-    band = sensitivity_band(92.6, nl["rate"], nl["wilson_hi"])  # Autoformulator
+    k, n = PAPER_TABLE3_INPUTS["nl4opt"]
+    _lo, hi = wilson_interval(k, n)
+    band = sensitivity_band(92.6, k / n, hi)  # Autoformulator
     assert band["central"] == pytest.approx((65.1, 100.0), abs=0.05)
     assert band["conservative"] == pytest.approx((49.8, 100.0), abs=0.05)
-    easy = rates["mamo-easy"]
-    band = sensitivity_band(88.19, easy["rate"], easy["wilson_hi"])  # GPT-4-turbo, MAMO-Easy
+    k, n = PAPER_TABLE3_INPUTS["mamo-easy"]
+    _lo, hi = wilson_interval(k, n)
+    band = sensitivity_band(88.19, k / n, hi)  # GPT-4-turbo, MAMO-Easy
     assert band["central"] == pytest.approx((83.2, 93.2), abs=0.05)
     assert band["conservative"] == pytest.approx((64.6, 100.0), abs=0.05)
+
+
+def test_bands_live_inputs_current_record_basis():
+    rates = error_rates()
+    assert (rates["mamo"]["errors"], rates["mamo"]["n"]) == (1, 35)
+    assert (rates["industryor"]["errors"], rates["industryor"]["n"]) == (6, 34)
+    # Live inputs differ from the frozen 0.1.3 package basis inputs.
+    assert rates["mamo"]["rate"] != pytest.approx(16 / 35)
+    assert rates["industryor"]["rate"] != pytest.approx(7 / 34)
 
 
 def test_wilson_interval():
@@ -107,9 +128,11 @@ def test_cli_info_reports_release_counts(capsys):
     assert main(["info"]) == 0
     out = capsys.readouterr().out
     assert "11/ 40 material errors" in out  # nl4opt
-    assert "16/ 35 material errors" in out  # mamo
-    assert "7/ 34 material errors" in out  # industryor
-    assert "34/109 material errors" in out  # all
+    assert "1/ 35 material errors" in out  # mamo
+    assert "0/ 15 material errors" in out  # mamo-complex
+    assert "6/ 34 material errors" in out  # industryor
+    assert "18/109 material errors" in out  # all
+    assert "Paper basis" in out and "Current record basis" in out
 
 
 def test_cli_score_roundtrip(tmp_path, capsys):

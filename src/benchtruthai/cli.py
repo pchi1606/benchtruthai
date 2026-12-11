@@ -6,7 +6,7 @@ Subcommands:
   score     score a predictions file (JSONL: one {"uid", "predicted_optimum"}
             object per line) against shipped vs audited ground truth
   personas  the paper's solver persona demonstration, on the public dev split
-  bands     analytic sensitivity bands for published accuracies (paper §5.3),
+  bands     analytic sensitivity bands for published accuracies (paper Section 5.3),
             a bounds analysis, not corrected scores;
             CSV input with method,benchmark,published_accuracy columns
 """
@@ -43,18 +43,19 @@ def cmd_info(_args) -> int:
     """Print the dataset summary (counts and error rates per family)."""
     rates = error_rates()
     print(f"benchtruthai {__version__}: cleaned release v{DATASET_VERSION} (109 instances)")
-    print("Source audit: Rangaraju (2026), 127 instances audited across NL4Opt,")
-    print("MAMO, IndustryOR, ComplexOR; 43 of 127 shipped answers materially")
-    print("wrong (33.9%, on the paper's v1.0.0 basis; 42 of 127, 33.1%, on the")
-    print("corrected basis). This package ships the 109-instance main-audit release")
-    print("(ComplexOR extension instances are not redistributed).")
+    print("Paper basis: 127 instances audited across NL4Opt, MAMO, IndustryOR,")
+    print("ComplexOR; 43 of 127 shipped answers materially wrong (33.9%, on")
+    print("the paper v1.0.0 basis; 42 of 127, 33.1%, on the corrected basis).")
+    print("Current record basis: this package ships the 109 instance release")
+    print("after the Dec 2026 team replies (ComplexOR extension instances")
+    print("are not redistributed). Counts below are on the current basis.")
     print()
     for key in ("nl4opt", "mamo", "mamo-easy", "mamo-complex", "industryor", "all"):
         r = rates[key]
         print(
             f"{key:14s} {r['errors']:3d}/{r['n']:3d} material errors "
             f"({100 * r['rate']:.1f}%, Wilson 95% CI "
-            f"{100 * r['wilson_lo']:.1f}-{100 * r['wilson_hi']:.1f}%)"
+            f"{100 * r['wilson_lo']:.1f} to {100 * r['wilson_hi']:.1f}%)"
         )
     return 0
 
@@ -165,7 +166,7 @@ def cmd_bands(args) -> int:
             f"{_fmt_band(band['central']):>15s}  {_fmt_band(band['conservative']):>15s}"
         )
     print(
-        "\nBands per the audit paper §5.3: |text-faithful accuracy - published| <= e, "
+        "\nBands per the audit paper Section 5.3: |text-faithful accuracy - published| <= e, "
         "with e the ground-truth error rate of the benchmark slice (central: point "
         "estimate; conservative: Wilson 95% upper bound), clipped to [0, 100]. "
         "Nominal/illustrative, not inferential; they assume the audited error rate "
