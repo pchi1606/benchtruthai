@@ -102,7 +102,7 @@ establish (stated again at the end of this section).
 `published_results.csv` holds four accuracy numbers as published by
 their authors (sources in the file's `source` column; values as
 tabulated in the audit paper's Table 3). `benchtruthai bands` applies
-the paper's §5.3 bound: each wrong ground truth can flip at most one
+the paper's §5.3 bound: each ground truth that needs a second look can flip at most one
 instance's verdict, so the accuracy faithful to the text lies within ±100e
 points of the published number (accuracies in percent; e the audited
 error rate of that benchmark slice, as a fraction).
