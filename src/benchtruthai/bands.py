@@ -1,8 +1,8 @@
-"""Ground truth error rates and analytic sensitivity bands.
+"""Composite flag rates and analytic sensitivity bands.
 
 The bands computed here are a sensitivity (bounds) analysis, not
 corrected scores: they bound how far a published accuracy could move
-under an audited error rate; no method is scored again.
+under an audited composite flag rate; no method is scored again.
 
 From the audit paper (Section 5.3): each wrong ground truth can flip at most
 one instance's verdict, so for any published accuracy A on a benchmark
@@ -15,7 +15,7 @@ is A ± e_hi, where e_hi is the upper bound of the Wilson 95% interval
 on e. Bands are clipped to [0, 100]. They are nominal/illustrative, not
 inferential, exactly as the paper states. Interpreting a band as a
 bound on an accuracy measured on a different evaluation set than the
-audited slice requires assuming the audited error rate applies to
+audited slice requires assuming the audited composite flag rate applies to
 that set; the audit does not establish that assumption.
 """
 
@@ -52,7 +52,7 @@ def wilson_interval(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 def error_rates(records: list[Record] | None = None) -> dict[str, dict]:
-    """Material error rates per family and per slice over the full release.
+    """Composite flag rates (core plus adjudication-dependent; confirmed errors are material_error only) per family and per slice over the full release.
 
     Rates are computed over all 109 records in this release (dev + test):
     verdicts are public for every record even though test optima are
@@ -68,7 +68,7 @@ def error_rates(records: list[Record] | None = None) -> dict[str, dict]:
             groups.setdefault(r.slice, []).append(r)
     out: dict[str, dict] = {}
     for key, recs in sorted(groups.items()):
-        k = sum(1 for r in recs if r.verdict == "material_error")
+        k = sum(1 for r in recs if r.verdict in ("material_error", "adjudication_dependent"))  # composite
         n = len(recs)
         lo, hi = wilson_interval(k, n)
         out[key] = {"errors": k, "n": n, "rate": k / n, "wilson_lo": lo, "wilson_hi": hi}

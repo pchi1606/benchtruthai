@@ -1,7 +1,7 @@
 """Inspect (inspect_ai) tasks for benchtruthai: PREPARED, not submitted.
 
 An Inspect AI (UK AISI) integration for the benchtruthai dataset
-as corrected by the audit: each sample presents one instance's problem text, the model
+as audited: each sample presents one instance's problem text, the model
 answers with an optimal objective value, and scoring reports accuracy
 against BOTH ground truths the audit distinguishes, the benchmark's
 shipped optimum and the optimum audited with a solver, plus the number of
@@ -50,7 +50,7 @@ PROMPT_PREFIX = (
     "'Final answer: <value>'.\n\n"
 )
 
-_NUMBER = re.compile(r"[-+]?\d[\d,]*\.?\d*(?:[eE][-+]?\d+)?")
+_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 
 
 def build_prompt(problem_text: str) -> str:

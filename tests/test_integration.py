@@ -45,4 +45,7 @@ def test_yaml_files_parse():
         doc = yaml.load((here / f"{name}.yaml").read_text(), Loader=Loader)
         assert doc["task"] == name
         assert doc["dataset_path"] == "prabhuranga/benchtruthai"
+        # Explicit empty until: leaving it out lets the harness
+        # insert a blank line stop from its fewshot delimiter.
+        assert doc["generation_kwargs"]["until"] == []
         assert doc["test_split"] == "dev"

@@ -8,8 +8,8 @@ build-backend = "setuptools.build_meta"
 # is not under a single license.
 [project]
 name = "benchtruthai"
-version = "0.1.4"
-description = "Score optimization modeling predictions against solver audited ground truth (NL4Opt, MAMO, IndustryOR audit corrected release)"
+version = "0.1.5"
+description = "Score optimization modeling predictions against solver audited ground truth (NL4Opt, MAMO, IndustryOR audited release)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "Composite distribution license: MIT (code and tooling; NL4Opt dataset records; audit annotations except on MAMO records) AND CC-BY-SA-4.0 (MAMO dataset records, incl. their audit annotations) AND CC-BY-NC-4.0 (IndustryOR dataset records, NonCommercial); the distribution as a whole is under this composite, not a single license; mapping per source in NOTICES.md" }
@@ -29,7 +29,7 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+dev = ["pytest>=7", "hypothesis>=6", "pyyaml>=6"]  # hypothesis is imported unconditionally by the property tests; inspect_ai stays optional and its tests skip without it
 
 [project.urls]
 Homepage = "https://github.com/pchi1606/benchmark-ground-truth-audit"

@@ -11,8 +11,8 @@ doc_to_text: !function utils.doc_to_text
 doc_to_target: !function utils.doc_to_target
 process_results: !function utils.process_results
 generation_kwargs:
-  until: ["\n\n"]
   do_sample: false
+  until: []
 metric_list:
   - metric: optimum_match_audited
     aggregation: mean

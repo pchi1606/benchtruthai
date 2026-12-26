@@ -12,7 +12,7 @@ listed anywhere would not make it one.
 
 Inspect tasks, `benchtruthai` (all families) plus per family
 `benchtruthai_nl4opt`, `benchtruthai_mamo`, `benchtruthai_industryor`,
-that evaluate a model on the benchtruthai dataset as corrected by the audit and report
+that evaluate a model on the benchtruthai dataset as audited and report
 three metrics per run:
 
 - `audited_accuracy`, accuracy against the solver audited optima;
@@ -49,7 +49,7 @@ researchers already use to run evaluations.
   aggregated again with `benchtruthai.score_predictions` to reproduce the
   package's canonical report.
 - **Dataset source:** samples are built in process from
-  `benchtruthai.load_records` (the bundled v1.0.3 release), no network
+  `benchtruthai.load_records` (the bundled v1.0.5 release), no network
   access and no Hugging Face download when the tasks are built.
 
 ## Running it

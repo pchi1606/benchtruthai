@@ -63,16 +63,16 @@ def test_personas_on_public_dev_split():
 
 
 def test_error_rates_current_record_basis():
-    # Live counts after the Dec 2026 team replies (dataset v1.0.3).
+    # Live counts after the Dec 2026 team replies (dataset v1.0.5).
     rates = error_rates()
     assert rates["nl4opt"]["errors"] == 11 and rates["nl4opt"]["n"] == 40
     assert rates["mamo"]["errors"] == 1 and rates["mamo"]["n"] == 35
     assert rates["mamo-easy"]["errors"] == 1 and rates["mamo-easy"]["n"] == 20
     assert rates["mamo-complex"]["errors"] == 0 and rates["mamo-complex"]["n"] == 15
-    assert rates["industryor"]["errors"] == 6 and rates["industryor"]["n"] == 34
-    assert rates["all"]["errors"] == 18 and rates["all"]["n"] == 109
+    assert rates["industryor"]["errors"] == 1 and rates["industryor"]["n"] == 34
+    assert rates["all"]["errors"] == 13 and rates["all"]["n"] == 109
     # Headline sums: family errors add to the shipped set count.
-    assert 11 + 1 + 6 == rates["all"]["errors"]
+    assert 11 + 1 + 1 == rates["all"]["errors"]
 
 
 # Frozen inputs on the paper Table 3 basis, kept apart from the live
@@ -98,7 +98,7 @@ def test_bands_reproduce_paper_table3():
 def test_bands_live_inputs_current_record_basis():
     rates = error_rates()
     assert (rates["mamo"]["errors"], rates["mamo"]["n"]) == (1, 35)
-    assert (rates["industryor"]["errors"], rates["industryor"]["n"]) == (6, 34)
+    assert (rates["industryor"]["errors"], rates["industryor"]["n"]) == (1, 34)
     # Live inputs differ from the frozen 0.1.3 package basis inputs.
     assert rates["mamo"]["rate"] != pytest.approx(16 / 35)
     assert rates["industryor"]["rate"] != pytest.approx(7 / 34)
@@ -127,12 +127,12 @@ def test_cli_info_reports_release_counts(capsys):
     # `benchtruthai info` prints the release's error counts per family.
     assert main(["info"]) == 0
     out = capsys.readouterr().out
-    assert "11/ 40 material errors" in out  # nl4opt
-    assert "1/ 35 material errors" in out  # mamo
-    assert "0/ 15 material errors" in out  # mamo-complex
-    assert "6/ 34 material errors" in out  # industryor
-    assert "18/109 material errors" in out  # all
-    assert "Paper basis" in out and "Current record basis" in out
+    assert "11/ 40 composite flags" in out  # nl4opt
+    assert "1/ 35 composite flags" in out  # mamo
+    assert "0/ 15 composite flags" in out  # mamo-complex
+    assert "1/ 34 composite flags" in out  # industryor
+    assert "13/109 composite flags" in out  # all
+    assert "December 2026 correction" in out and "0 confirmed errors" in out
 
 
 def test_cli_score_roundtrip(tmp_path, capsys):

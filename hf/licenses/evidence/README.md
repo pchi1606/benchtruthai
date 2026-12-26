@@ -9,9 +9,9 @@ preserved file. All retrievals: **2026-11-11**.
 
 | File | Source | Covers |
 |---|---|---|
-| `nl4opt-mit-license.txt` | NL4Opt organizers' MIT License (verbatim) | the 40 NL4Opt records (§1 of `NOTICES.md`) |
-| `mamo-cc-by-sa-4.0-license.txt` | MAMO repository LICENSE at the pinned commit (verbatim) | the 35 MAMO records (§2) |
-| `industryor-hf-metadata.json` | Hugging Face dataset metadata extract at the pinned revision | the 34 IndustryOR records (§3) |
+| `nl4opt-mit-license.txt` | NL4Opt organizers' MIT License (verbatim) | the 40 NL4Opt records (Section 1 of `NOTICES.md`) |
+| `mamo-cc-by-sa-4.0-license.txt` | MAMO repository LICENSE at the pinned commit (verbatim) | the 35 MAMO records (Section 2) |
+| `industryor-hf-metadata.json` | Hugging Face dataset metadata extract at the pinned revision | the 34 IndustryOR records (Section 3) |
 
 ## NL4Opt: MIT License text
 
@@ -26,7 +26,7 @@ preserved file. All retrievals: **2026-11-11**.
   `75962df5ddf531906fda76f8708c658114e63c0e`, path
   `static/clean_benchmarks/NL4Opt`, the NL4Opt Competition (NeurIPS 2022
   Competitions Track) edition of the dataset, which is the edition this
-  license covers (see the chain statement in `NOTICES.md` §1; the LLM4OR
+  license covers (see the chain statement in `NOTICES.md` Section 1; the LLM4OR
   tree itself carries no license for the NL4Opt material).
 - **Retrieval date:** 2026-11-11 (the same text was also read from a
   local clone of the organizers' repository on 2026-11-11, fix pass 5).

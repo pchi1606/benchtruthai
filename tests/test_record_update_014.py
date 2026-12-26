@@ -1,4 +1,4 @@
-"""Tests for the 0.1.4 record update (dataset v1.0.3).
+"""Tests for the 0.1.5 correction (dataset v1.0.5), superseding 0.1.4.
 
 Covers the Dec 2026 team reply changes: Diet records and
 industryor-15 leave the wrong count, four test commitments were
@@ -47,9 +47,9 @@ def _commitments():
 
 
 def test_versions():
-    assert __version__ == "0.1.4"
-    assert DATASET_VERSION == "1.0.3"
-    assert all(r.version == "1.0.3" for r in load_records())
+    assert __version__ == "0.1.5"
+    assert DATASET_VERSION == "1.0.5"
+    assert all(r.version == "1.0.5" for r in load_records())
 
 
 def test_changed_clean_records_have_notes():
@@ -58,7 +58,7 @@ def test_changed_clean_records_have_notes():
     assert len(changed) == 16
     for uid in changed:
         r = recs[uid]
-        assert r.verdict == "clean", uid
+        assert r.verdict in ("specification_gap", "withdrawn"), uid
         assert r.error_class is None and r.root_cause_category is None, uid
         assert r.root_cause_note and r.root_cause_note.strip(), uid
 
@@ -66,16 +66,16 @@ def test_changed_clean_records_have_notes():
 def test_exact_test_note_texts():
     recs = _by_uid()
     for uid in RECOMPUTED:
-        assert recs[uid].root_cause_note == DIET_TEST_NOTE, uid
+        assert recs[uid].root_cause_note.startswith(DIET_TEST_NOTE), uid
     for uid in ("industryor-1", "industryor-23", "industryor-27"):
-        assert recs[uid].root_cause_note == READING_TEST_NOTE, uid
-        assert recs[uid].verdict == "material_error", uid
+        assert recs[uid].root_cause_note.startswith(READING_TEST_NOTE), uid
+        assert recs[uid].verdict in ("specification_gap", "adjudication_dependent"), uid
 
 
 def test_diet_dev_notes_and_optima():
     for r in load_records(family="mamo", split="dev"):
         if r.uid.startswith("mamo-complex-"):
-            assert r.root_cause_note == DIET_DEV_NOTE, r.uid
+            assert r.root_cause_note.startswith(DIET_DEV_NOTE), r.uid
             assert r.audited_optimum == r.shipped_optimum, r.uid
 
 
@@ -101,7 +101,7 @@ def test_industryor_15_limitation_and_tally_exclusion():
     for phrase in ("141", "134", "168", "repair required", "stated limitation",
                    "also text consistent"):
         assert phrase in rec.root_cause_note
-    assert EXCLUDED_FROM_MODEL_ERROR_TALLY == ("industryor-15",)
+    assert "industryor-15" in EXCLUDED_FROM_MODEL_ERROR_TALLY
     # A synthetic flip on this record is kept out of the tally.
     synthetic = replace(rec, audited_optimum=134.0)
     report = score_predictions({"industryor-15": 134.0}, [synthetic])

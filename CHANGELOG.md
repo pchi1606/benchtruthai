@@ -1,6 +1,14 @@
 # Changelog
 
+## 0.1.5 (2026-12-24, updated 2026-12-25): IndustryOR correction and reclassification
+
+Correction Dec 24, 2026, following review by the IndustryOR team, as reclassified Dec 25, 2026: composite 13 of 109 (5 core confirmed errors, 1 disputed industryor-23 counted only as adjudication dependent, and 7 silent integrality cases, where the text does not say whether the variables must be whole numbers, so those rows are unresolved and not confirmed errors), 21 specification gaps, 1 withdrawn, strict-text sensitivity 35 (13 composite + 21 specification gaps + 1 withdrawn; every record that flags under the problem text alone, ignoring maintainer intent; not a count of confirmed errors). Family composite counts: NL4Opt 11 of 40 composite, MAMO 1 of 35 composite, IndustryOR 1 of 34 composite, disputed only (0 confirmed errors, 6 specification gaps, 1 withdrawn, 26 held up). Dataset cleaned release v1.0.5, package 0.1.5. Former WRONG_GT labels for industryor-1, -5, -6, -23, -27, -31 removed: 1, 5, 6, 27, 31 specification gaps, 23 disputed, 15 withdrawn, 30 clean. audit_stratum added to every record. Historical entries below keep their dated counts. Demo headline count fixed to the composite strata (109, 13); disputed and silent rows show their audit stratum and are not labelled corrected. Stale demo screenshot removed pending a fresh 0.1.5 capture.
+
+Reclassification Dec 25, 2026 (author decision; dataset v1.0.5): six NL4Opt records (nl4opt-prob_3, nl4opt-prob_17, nl4opt-prob_19, nl4opt-prob_24, nl4opt-prob_36, nl4opt-prob_47) move from core confirmed errors to silent integrality unresolved, because their problem texts do not declare an LP and do not state whether the variables must be whole numbers; the former notes claiming the text declared an LP were wrong and are removed. Those rows are unresolved, not confirmed errors. industryor-11 moves from held up (clean) to specification gap by author decision, pending maintainer confirmation: the text declares a linear programming model maximizing weekly profit and also lists goal targets, and the shipped answer 3867 is a whole unit goal programming value, not the LP optimum (about 4273) and not the whole unit maximum profit, so which reading the shipped answer encodes is not settled by the text alone; the shipped answer stands as the scoring key and it is not a confirmed error. Its audit_stratum value specification_gap_confirmed is the shared stratum name for specification gaps and does not mean the IndustryOR team confirmed this row. The blind second pass had flagged this row material_error against the shipped value. Composite is unchanged at 13 of 109 (5 core, 1 disputed, 7 silent integrality); NL4Opt confirmed errors fall from 10 to 4 (11 of 40 composite unchanged); IndustryOR stays 0 confirmed errors with 6 specification gaps, 1 withdrawn, and 26 held up. Specification gaps total 21, so strict-text sensitivity is 35 (13 composite + 21 specification gaps + 1 withdrawn). No optimum, problem text, split, or commitment changed. Dataset version bumped v1.0.4 to v1.0.5 for this change; the frozen v1.0.4 data was not edited in place. Package version stays 0.1.5 because that release has not been published yet.
+
 ## 0.1.4 (2026-12-10): Dec 2026 team replies recorded
+
+Historical entry. Counts in this entry are superseded by the Dec 24, 2026 correction (composite 13/109; IndustryOR 0 confirmed errors) and are not current claims.
 
 Dataset cleaned release v1.0.3. Letters sent on Dec 8, 2026 drew a
 MAMO team reply on Dec 8, 2026 and an IndustryOR team reply on
@@ -12,7 +20,7 @@ confirmations in paraphrase.
 Counts, with bases. The old shipped set count was 34 of 109
 (31.2%) on the dataset v1.0.2 basis. The new shipped set count is
 18 of 109 (16.5%, Wilson 95% interval 10.7 to 24.6%) on the
-current record basis. The split is NL4Opt 11 of 40 (27.5%), MAMO
+then-current record basis (superseded Dec 24, 2026). The split is NL4Opt 11 of 40 (27.5%), MAMO
 1 of 35 (2.9%, interval 0.5 to 14.5%), and IndustryOR 6 of 34
 (17.6%, interval 8.3 to 33.5%). MAMO Complex_LP is 0 of 15
 (interval 0.0 to 20.4%) and MAMO Easy_LP stays 1 of 20. The paper
@@ -24,7 +32,7 @@ instance 15 withdrawal equals 18.
 
 What changed:
 
-- The 15 MAMO Diet records in Complex_LP leave the wrong count.
+- The 15 MAMO Diet records in Complex_LP leave the flagged count (historical wording superseded).
   The MAMO team confirms the family was designed and solved as
   whole unit food selection problems, with the whole unit
   restriction left implicit in the text. The shipped answers are
@@ -41,7 +49,7 @@ What changed:
 - Four test split commitments were recomputed from the shipped
   optima under the documented serialization, for mamo-complex-2,
   mamo-complex-5, mamo-complex-11, and mamo-complex-14. The file
-  keeps 32 entries. The other 28 entries are unchanged. The
+  keeps 32 entries. Commitments hash the current scoring key; for test specification gap rows (including industryor-1 and industryor-27, flagged as errors in 0.1.4) that key is the shipped optimum, so those commitments were replaced when the rows became specification gaps. The
   superseded hashes were:
   mamo-complex-2 c42a94ca08e314d96be28e3b7a7e023cd802df680d20197041105f37c2817a47;
   mamo-complex-5 73428724e745a42739c09962a45ef85b88a6eb7c4f6ff04383e863ebff7d1ef7;
@@ -84,11 +92,13 @@ What changed:
   prose and metadata, apart from permitted link targets. Every
   mention of the removed deposit service was deleted.
 - The demo link now points to the Streamlit demo. Band inputs
-  are live from the shipped data on the current record basis.
+  are live from the shipped data on the then-current record basis (superseded Dec 24, 2026).
   Paper basis band inputs stay frozen in the tests that name
   that basis.
 
 ## 0.1.1 (2026-11-27): one verdict corrected
+
+Historical entry. Counts in this entry are superseded by the Dec 24, 2026 correction (composite 13/109; IndustryOR 0 confirmed errors) and are not current claims.
 
 Dataset cleaned release v1.0.2. An independent reaudit of the shipped
 dataset, run on 2026-11-27 with fresh encodings written from the problem
@@ -127,6 +137,8 @@ the audit's verdict stands under its reading. The reaudit's run record
 is cited in the release record for this version.
 
 ## 0.1.0 (2026-11-25)
+
+Historical entry. Counts in this entry are superseded by the Dec 24, 2026 correction (composite 13/109; IndustryOR 0 confirmed errors) and are not current claims.
 
 First release. The scorer, the command line interface, and the bundled
 dataset (cleaned release v1.0.1): 109 instances from NL4Opt, MAMO, and

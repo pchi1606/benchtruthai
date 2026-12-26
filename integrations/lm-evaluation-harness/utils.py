@@ -19,7 +19,7 @@ import re
 ABS_TOL = 1e-3
 REL_TOL = 1e-4
 
-_NUMBER = re.compile(r"[-+]?\d[\d,]*\.?\d*(?:[eE][-+]?\d+)?")
+_NUMBER = re.compile(r"[-+]?(?:\d[\d,]*\.?\d*|\.\d+)(?:[eE][-+]?\d+)?")
 
 
 def _matches(predicted, optimum) -> bool:

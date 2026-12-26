@@ -5,3 +5,6 @@ recursive-include examples *
 recursive-include hf *
 recursive-include integrations *
 recursive-include licenses *
+global-exclude *.pyc
+prune integrations/inspect/__pycache__
+prune integrations/lm-evaluation-harness/__pycache__

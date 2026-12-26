@@ -18,14 +18,9 @@ from dataclasses import dataclass, field
 
 from .data import Record, load_records
 
+EXCLUDED_FROM_MODEL_ERROR_TALLY = ("industryor-15", "industryor-23")
 ABS_TOL = 1e-3
 REL_TOL = 1e-4
-
-# Records whose flips are never counted as model errors in tallies.
-# industryor-15 is scored against 168, with 134 also text consistent
-# under the IndustryOR team reading, so a flip there states the
-# scoring limitation and not a model error.
-EXCLUDED_FROM_MODEL_ERROR_TALLY = ("industryor-15",)
 
 
 def matches(predicted: float | None, optimum: float | None) -> bool:
@@ -49,7 +44,7 @@ class ScoreReport:
     cleaned_scored: int  # records with a public audited optimum
     cleaned_correct: int
     flips: list[str] = field(default_factory=list)  # uids whose verdict changes
-    excluded_flips: list[str] = field(default_factory=list)  # flips kept out of tallies
+    excluded_flips: list[str] = field(default_factory=list)  # withdrawn/disputed, never model errors
 
     @property
     def shipped_accuracy(self) -> float | None:
@@ -79,16 +74,15 @@ class ScoreReport:
             f"against audited ground truth (dev split, optima public): "
             f"{self.cleaned_correct}/{self.cleaned_scored} = {pct(self.cleaned_accuracy)}",
         ]
+        if self.excluded_flips:
+            lines.append(
+                f"excluded flips not counted as a model error: "
+                f"{len(self.excluded_flips)} ({', '.join(self.excluded_flips)})"
+            )
         if self.flips:
             lines.append(
                 f"verdict flips between the two ground truths: {len(self.flips)} "
                 f"({', '.join(self.flips)})"
-            )
-        if self.excluded_flips:
-            lines.append(
-                "excluded from the model error tally: "
-                f"{', '.join(self.excluded_flips)} (scored against 168, "
-                "with 134 also text consistent; not counted as a model error)"
             )
         return "\n".join(lines)
 
@@ -125,7 +119,6 @@ def score_predictions(
             cleaned_scored += 1
             cleaned_correct += int(c_ok)
             if s_ok != c_ok:
-                # The two ground truths disagree on this verdict.
                 if uid in EXCLUDED_FROM_MODEL_ERROR_TALLY:
                     excluded_flips.append(uid)
                 else:

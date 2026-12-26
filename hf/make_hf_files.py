@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 """Generate the Hugging Face mirror files from the bundled release.
 
-Reads src/benchtruthai/datasets/cleaned_release_v1.0.3.jsonl (dataset
-v1.0.3, sha256
-b3a8fbc9ffe6eebc4ec43abfea183d9b681c0d0dbd0fb45031131a94322c2ff5;
-derived from dataset v1.0.2 by recording the Dec 2026 team replies:
-the 15 MAMO Diet records and industryor-15 move to clean with dated
-notes, four test split commitments were recomputed from the shipped
-optima, and the embedded `version` field reads 1.0.3 on all 109
-records) and writes normalized JSONL splits into hf/data/: dev.jsonl
-(77), test.jsonl (32), all.jsonl (109). Normalization renames uid to id
+Reads src/benchtruthai/datasets/cleaned_release_v1.0.5.jsonl (dataset
+v1.0.5, sha256
+61c4ab4d15572e66827431d79cf65d4612615ec4d0acf72f6734eca19b6ab999;
+Dec 24, 2026 correction as reclassified Dec 25, 2026,
+composite 13 of 109 (5 core, 1 disputed, 7 silent integrality),
+IndustryOR 0 confirmed errors) and writes normalized JSONL splits into hf/data/: dev.jsonl
+(77), test.jsonl (32), all.jsonl (109). Normalization renames uid -> id
 (the stable per item ID) and adds the derived `slice` field
 (mamo-easy/mamo-complex); no values are altered.
 """
@@ -17,12 +15,12 @@ import json
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = ROOT / "src" / "benchtruthai" / "datasets" / "cleaned_release_v1.0.3.jsonl"
+SRC = ROOT / "src" / "benchtruthai" / "datasets" / "cleaned_release_v1.0.5.jsonl"
 OUT = ROOT / "hf" / "data"
 
 FIELDS = [
     "id", "family", "slice", "split", "problem_text", "shipped_optimum",
-    "audited_optimum", "audited_status", "verdict", "error_class",
+    "audited_optimum", "audited_status", "verdict", "audit_stratum", "error_class",
     "root_cause_category", "root_cause_note", "source", "text_sha256",
     "optimum_commitment_sha256", "canary", "version",
 ]
@@ -55,6 +53,7 @@ def main() -> None:
             "audited_optimum": rec.get("audited_optimum"),
             "audited_status": rec.get("audited_status"),
             "verdict": rec["verdict"],
+            "audit_stratum": rec.get("audit_stratum"),
             "error_class": rec.get("error_class"),
             "root_cause_category": rec.get("root_cause_category"),
             "root_cause_note": rec.get("root_cause_note"),

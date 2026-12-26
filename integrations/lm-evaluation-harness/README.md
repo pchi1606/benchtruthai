@@ -9,7 +9,7 @@ Nothing in this directory has been sent anywhere.
 
 Three harness tasks, `benchtruthai_nl4opt`, `benchtruthai_mamo`,
 `benchtruthai_industryor`, that evaluate a model on the benchtruthai
-dataset as corrected by the audit (Hugging Face: `prabhuranga/benchtruthai`, per family
+dataset as audited (Hugging Face: `prabhuranga/benchtruthai`, per family
 configs) and report two scores per task:
 
 - `optimum_match_audited`, accuracy against the solver audited optima;
@@ -25,6 +25,7 @@ researchers already use to rank models.
   (`test_split: dev` in the YAMLs), the only split whose audited optima
   are public. Test split optima are withheld under sha256 commitments
   and cannot be scored against until the author reveals them.
+- **Generation stop:** `until: []` is set in each task file. Leaving `until` out would let the harness insert its fewshot delimiter, a blank line, as the stop, which could cut off reasoning before the final answer line. The empty list keeps generation running to the model's own stop or the harness limit. This was checked against the harness task configuration code and guide; a live harness run is still owed before any submission.
 - **Answer extraction:** the prompt asks for `Final answer: <value>`;
   `utils.extract_answer` takes the last number in the generation. This
   is brittle by nature (a stray number after the answer line breaks it)

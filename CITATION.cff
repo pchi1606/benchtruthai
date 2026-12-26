@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 title: benchtruthai
-message: "If you use this software or the dataset as corrected by the audit, please cite the audit paper below."
+message: "If you use this software or dataset, please cite the audit paper below and use the Dec 24, 2026 corrected counts as reclassified Dec 25, 2026 (dataset v1.0.5): composite 13/109 (5 core, 1 disputed, 7 silent integrality), IndustryOR 0 confirmed errors."
 type: software
 authors:
   - name: "benchtruthai maintainers"
-version: 0.1.4
+version: 0.1.5
 # License: the code is MIT; the dataset is composite (MIT / CC-BY-SA-4.0 / CC-BY-NC-4.0 per source). See NOTICES.md.
 repository-code: "https://github.com/pchi1606/benchmark-ground-truth-audit"
 keywords:
@@ -18,4 +18,4 @@ references:
     authors:
       - name: "benchtruthai maintainers"
     year: 2026
-    notes: "Paper and reproduction package (GitHub). Status: publicly posted as a preprint on GitHub. Journal manuscript retargeted to JAIR, not yet published in a journal. The 18 ComplexOR extension instances audited in the paper are not part of the released dataset. Dataset cleaned release v1.0.3 records the Dec 2026 team replies. Dataset records are under mixed upstream terms, see NOTICES.md."
+    notes: "Paper and reproduction package (GitHub). Status: publicly posted as a preprint on GitHub. The 18 ComplexOR extension instances audited in the paper are not part of the released dataset. Dataset cleaned release v1.0.5 records the Dec 2026 team replies, the Dec 24 correction, and the Dec 25, 2026 reclassification (six NL4Opt records core to silent integrality, industryor-11 held up to specification gap): composite 13/109, IndustryOR 0 confirmed errors. Dataset records are under mixed upstream terms, see NOTICES.md. The title and its one-third figure are the historical preprint claim and are superseded for this dataset by the Dec 24, 2026 correction as reclassified Dec 25, 2026: composite 13/109 (5 core, 1 disputed, 7 silent integrality cases where the text does not say whether the variables must be whole numbers), 21 specification gaps, 1 withdrawn, IndustryOR 0 confirmed errors. Do not cite the title figure as a current result."

@@ -1,7 +1,7 @@
 """benchtruthai command line.
 
 Subcommands:
-  info      dataset summary (counts, error rates)
+  info      dataset summary (counts, composite flag rates)
   verify    recheck the release's headline numbers from the shipped data
   score     score a predictions file (JSONL: one {"uid", "predicted_optimum"}
             object per line) against shipped vs audited ground truth
@@ -40,22 +40,26 @@ def _fmt_band(band: tuple[float, float]) -> str:
 
 
 def cmd_info(_args) -> int:
-    """Print the dataset summary (counts and error rates per family)."""
+    """Print the dataset summary (counts and composite flag rates)."""
     rates = error_rates()
     print(f"benchtruthai {__version__}: cleaned release v{DATASET_VERSION} (109 instances)")
-    print("Paper basis: 127 instances audited across NL4Opt, MAMO, IndustryOR,")
-    print("ComplexOR; 43 of 127 shipped answers materially wrong (33.9%, on")
-    print("the paper v1.0.0 basis; 42 of 127, 33.1%, on the corrected basis).")
-    print("Current record basis: this package ships the 109 instance release")
-    print("after the Dec 2026 team replies (ComplexOR extension instances")
-    print("are not redistributed). Counts below are on the current basis.")
+    print("December 2026 correction and Dec 25 reclassification:")
+    print("composite 13/109 (5 core confirmed errors, 1 disputed")
+    print("industryor-23, 7 silent integrality cases where the text")
+    print("does not say whether the variables must be whole numbers);")
+    print("21 specification gaps and 1 withdrawn outside the composite;")
+    print("strict-text sensitivity 35 (13 composite + 21 specification")
+    print("gaps + 1 withdrawn). IndustryOR:")
+    print("0 confirmed errors, 1 disputed, 6 specification gaps, 1 withdrawn,")
+    print("26 held up of 34. This package ships the 109-instance release")
+    print("(ComplexOR extension instances are not redistributed).")
     print()
     for key in ("nl4opt", "mamo", "mamo-easy", "mamo-complex", "industryor", "all"):
         r = rates[key]
         print(
-            f"{key:14s} {r['errors']:3d}/{r['n']:3d} material errors "
+            f"{key:14s} {r['errors']:3d}/{r['n']:3d} composite flags "
             f"({100 * r['rate']:.1f}%, Wilson 95% CI "
-            f"{100 * r['wilson_lo']:.1f} to {100 * r['wilson_hi']:.1f}%)"
+            f"{100 * r['wilson_lo']:.1f}-{100 * r['wilson_hi']:.1f}%)"
         )
     return 0
 
@@ -117,7 +121,7 @@ def cmd_personas(_args) -> int:
     the 12 test optima are withheld.
     """
     records = load_records(family="nl4opt", split="dev")
-    persona_a = {r.uid: r.audited_optimum for r in records}  # faithful to the text
+    persona_a = {r.uid: r.audited_optimum for r in records}  # audit reading
     persona_b = {r.uid: r.shipped_optimum for r in records}  # reproduces shipped GT
     ra = score_predictions(persona_a, records)
     rb = score_predictions(persona_b, records)
@@ -125,7 +129,8 @@ def cmd_personas(_args) -> int:
     flips = len(ra.flips)
     print(f"Solver personas on the {n} NL4Opt dev instances (audited optima public):")
     print(
-        f"  A (answers the audited, text-faithful optimum): "
+        f"  A (answers the audited optimum; silent integrality rows "
+        f"are audit readings the text does not settle): "
         f"shipped GT {ra.shipped_correct}/{n} = {100 * ra.shipped_accuracy:.1f}%, "
         f"audited GT {ra.cleaned_correct}/{n} = {100 * ra.cleaned_accuracy:.1f}%"
     )
@@ -167,9 +172,11 @@ def cmd_bands(args) -> int:
         )
     print(
         "\nBands per the audit paper Section 5.3: |text-faithful accuracy - published| <= e, "
-        "with e the ground-truth error rate of the benchmark slice (central: point "
+        "with e the composite flag rate of the benchmark slice, including "
+        "disputed and silent rows and not only confirmed errors (central: point "
         "estimate; conservative: Wilson 95% upper bound), clipped to [0, 100]. "
-        "Nominal/illustrative, not inferential; they assume the audited error rate "
+        "Nominal/illustrative, not inferential; they assume the audited composite "
+        "flag rate "
         "generalizes to the published evaluation splits, an assumption this "
         "audit does not establish."
     )
