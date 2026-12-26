@@ -69,15 +69,17 @@ instance 6, whole units give the shipped answer 10755 and
 divisible output gives the audit value 10750. On instance 31,
 whole pieces give the shipped answer 1190.41 and divisible output
 gives the audit value 1190.566502. The texts do not state a whole
-unit rule in plain words, so those flags stand on the audit
-reading with a dated note.
+unit rule in plain words, so at that time those flags stood on the audit
+reading with a dated note. Superseded Dec 24, 2026: both are now
+specification gaps, not confirmed errors.
 
 Instance 5 is an ambiguity in the item itself. The text states no
 minimum portion for a selected food. A 1 gram floor gives the
 audit value 18.956571. A 10 gram floor gives the shipped answer
 18.6943. With no floor there is no maximum, only a limit as the
-portion tends to zero. The flag stands on the audit reading with
-a dated note.
+portion tends to zero. At that time, the flag stood on the audit reading with
+a dated note. Superseded Dec 24, 2026: it is now a specification
+gap, not a confirmed error.
 
 Instance 15 turns on repair. The audit value 141 holds only
 under repair required for every used tool. The team reading
