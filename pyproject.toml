@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 # is not under a single license.
 [project]
 name = "benchtruthai"
-version = "0.1.5"
+version = "0.1.6"
 description = "Score optimization modeling predictions against solver audited ground truth (NL4Opt, MAMO, IndustryOR audited release)"
 readme = "README.md"
 requires-python = ">=3.9"
