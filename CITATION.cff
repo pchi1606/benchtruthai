@@ -4,7 +4,7 @@ message: "If you use this software or dataset, please cite the audit paper below
 type: software
 authors:
   - name: "benchtruthai maintainers"
-version: 0.1.5
+version: 0.1.6
 # License: the code is MIT; the dataset is composite (MIT / CC-BY-SA-4.0 / CC-BY-NC-4.0 per source). See NOTICES.md.
 repository-code: "https://github.com/pchi1606/benchmark-ground-truth-audit"
 keywords:
