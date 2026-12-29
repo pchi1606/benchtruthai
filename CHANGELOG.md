@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.6 (2026-12-29): Documentation only
+
+Documentation only release. The stale release status sentence in the README is corrected. The data, counts, and scorer are unchanged from 0.1.5. Dataset cleaned release v1.0.5. Composite 13 of 109 (5 core confirmed errors, 1 disputed, 7 silent integrality), with 21 specification gaps and 1 withdrawn. IndustryOR stays 0 confirmed errors.
+
 ## 0.1.5 (2026-12-24, updated 2026-12-25): IndustryOR correction and reclassification
 
 Correction Dec 24, 2026, following review by the IndustryOR team, as reclassified Dec 25, 2026: composite 13 of 109 (5 core confirmed errors, 1 disputed industryor-23 counted only as adjudication dependent, and 7 silent integrality cases, where the text does not say whether the variables must be whole numbers, so those rows are unresolved and not confirmed errors), 21 specification gaps, 1 withdrawn, strict-text sensitivity 35 (13 composite + 21 specification gaps + 1 withdrawn; every record that flags under the problem text alone, ignoring maintainer intent; not a count of confirmed errors). Family composite counts: NL4Opt 11 of 40 composite, MAMO 1 of 35 composite, IndustryOR 1 of 34 composite, disputed only (0 confirmed errors, 6 specification gaps, 1 withdrawn, 26 held up). Dataset cleaned release v1.0.5, package 0.1.5. Former WRONG_GT labels for industryor-1, -5, -6, -23, -27, -31 removed: 1, 5, 6, 27, 31 specification gaps, 23 disputed, 15 withdrawn, 30 clean. audit_stratum added to every record. Historical entries below keep their dated counts. Demo headline count fixed to the composite strata (109, 13); disputed and silent rows show their audit stratum and are not labelled corrected. Stale demo screenshot removed pending a fresh 0.1.5 capture.
