@@ -47,7 +47,7 @@ def _commitments():
 
 
 def test_versions():
-    assert __version__ == "0.1.5"
+    assert __version__ == "0.1.6"
     assert DATASET_VERSION == "1.0.5"
     assert all(r.version == "1.0.5" for r in load_records())
 
